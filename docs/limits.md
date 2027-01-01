@@ -15,6 +15,8 @@ Some colours differ from Kumo, because text needs a contrast of 4.5 to be read e
 
 - Grey and yellow text is a little darker in light mode.
 - The line around an empty checkbox is a little darker.
+- The gloss of filled buttons ends above their text, and the red of buttons is darker.
+- Hints in empty fields are darker, and lighter in dark mode.
 
 Tested are the engines of Chrome, Firefox and Safari in their current versions on Linux. The stylesheets use
 `light-dark()`, `oklch()` and `color-mix()`, which browsers have since May 2024.
