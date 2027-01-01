@@ -1,0 +1,7 @@
+{% if messages %}
+    <div class="aa-messages">
+        {% for message in messages %}
+            <div {% if message.level_tag == "error" %}class="kumo-banner-error" role="alert"{% elif message.level_tag == "warning" %}class="kumo-banner-alert" role="status"{% elif message.level_tag == "success" %}class="kumo-banner-default" role="status"{% else %}class="kumo-banner-default" role="status"{% endif %}>{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}

@@ -1,0 +1,35 @@
+{% load allauth_cloudflare_kumo %}
+{% with form=attrs.form %}
+    {% if form.non_field_errors %}
+        <div class="kumo-banner-error" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+    {% for field in form.visible_fields %}
+        {% with kind=field|kind %}
+            {% if kind == "choices" %}
+                <fieldset class="aa-choices"{% if field.help_text %} aria-describedby="{{ field.auto_id }}_helptext"{% endif %}>
+                    <legend class="kumo-label">{{ field.label }}</legend>
+                    {% for choice in field %}
+                        <div class="aa-choice">
+                            {% include "allauth_cloudflare_kumo/choice.html" %}
+                            <label class="kumo-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                    {% include "allauth_cloudflare_kumo/notes.html" %}
+                </fieldset>
+            {% elif kind == "checkbox" %}
+                <div class="aa-choice">
+                    {{ field|styled }}
+                    <label class="kumo-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+                {% include "allauth_cloudflare_kumo/notes.html" %}
+            {% else %}
+                <div class="aa-field">
+                    <label class="kumo-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field|styled }}
+                    {% include "allauth_cloudflare_kumo/notes.html" %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    {% endfor %}
+{% endwith %}

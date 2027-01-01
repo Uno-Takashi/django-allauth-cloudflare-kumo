@@ -1,0 +1,18 @@
+{% load allauth %}
+<section class="kumo-card">
+    <header class="kumo-card-title">
+        <h2>
+            {% slot title %}
+            {% endslot %}
+        </h2>
+    </header>
+    <div class="kumo-card-body aa-content">
+        {% slot body %}
+        {% endslot %}
+    </div>
+    {% if slots.actions %}
+        <footer class="aa-actions">
+            {% for action in slots.actions %}{{ action }}{% endfor %}
+        </footer>
+    {% endif %}
+</section>
