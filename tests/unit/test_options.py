@@ -1,13 +1,14 @@
 import pytest
+from django.core.checks import run_checks
 from django.template import Context
 from django.test import RequestFactory
 
-from allauth_cloudflare_kumo import checks, conf
+from allauth_cloudflare_kumo import conf
 from allauth_cloudflare_kumo.templatetags import allauth_cloudflare_kumo as tags
 
 
 @pytest.fixture
-def options(settings):
+def options(db, settings):
     def change(**values):
         settings.ALLAUTH_CLOUDFLARE_KUMO = values
 
@@ -49,9 +50,14 @@ def test_the_name_can_be_left_out(options):
     assert tags.theme(Context({"request": RequestFactory().get("/")}))["site_name"] == ""
 
 
+def messages() -> list[str]:
+    """What `manage.py check` says about the theme."""
+    return [message.id for message in run_checks() if message.id.startswith("allauth_cloudflare_kumo.")]
+
+
 def test_checks_accept_the_defaults(options):
     options(**conf.DEFAULTS)
-    assert checks.check_options() == []
+    assert messages() == []
 
 
 @pytest.mark.parametrize(
@@ -64,17 +70,10 @@ def test_checks_accept_the_defaults(options):
 )
 def test_checks_find_mistakes(options, values, expected):
     options(**values)
-    assert [message.id for message in checks.check_options()] == [expected]
+    assert messages() == [expected]
 
 
-def test_checks_accept_this_order():
-    assert checks.check_order() == []
-
-
-def test_checks_find_the_wrong_order(monkeypatch):
-    class App:
-        def __init__(self, name):
-            self.name = name
-
-    monkeypatch.setattr(checks.apps, "get_app_configs", lambda: [App("allauth"), App("allauth_cloudflare_kumo")])
-    assert [message.id for message in checks.check_order()] == ["allauth_cloudflare_kumo.E001"]
+def test_checks_find_the_wrong_order(options, settings):
+    others = [name for name in settings.INSTALLED_APPS if name != "allauth_cloudflare_kumo"]
+    settings.INSTALLED_APPS = [*others, "allauth_cloudflare_kumo"]
+    assert messages() == ["allauth_cloudflare_kumo.E001"]
