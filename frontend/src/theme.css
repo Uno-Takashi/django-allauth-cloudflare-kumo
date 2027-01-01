@@ -1,0 +1,50 @@
+/* The names of the frame (layout.css) for the colours of Kumo, and what its components do not cover. */
+:root {
+    --aa-page: var(--color-kumo-canvas);
+    --aa-text: var(--text-color-kumo-default);
+    --aa-muted: var(--text-color-kumo-subtle);
+    --aa-accent: var(--color-kumo-brand);
+    --aa-link: var(--text-color-kumo-link);
+    --aa-danger: var(--text-color-kumo-danger);
+}
+.aa-entrance .kumo-card-body {
+    padding: 2rem;
+}
+.aa-field {
+    display: grid;
+    gap: 0.5rem;
+}
+.aa-content hr {
+    width: 100%;
+    border: 0;
+    border-block-start: 1px solid var(--color-kumo-line);
+}
+.kumo-card > .kumo-card-body {
+    padding: 1.25rem 1rem;
+}
+.kumo-card > footer {
+    padding: 0.625rem 1rem;
+}
+.aa-button {
+    justify-content: center;
+}
+.aa-table .aa-button {
+    display: inline-flex;
+}
+.aa-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+.aa-nav [aria-current] {
+    background: var(--color-kumo-tint);
+}
+@media (min-width: 56rem) {
+    .aa-nav {
+        flex-direction: column;
+    }
+    .aa-nav a {
+        justify-content: flex-start;
+        width: auto;
+    }
+}
