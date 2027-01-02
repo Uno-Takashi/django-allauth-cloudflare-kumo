@@ -38,7 +38,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/django-allauth-cloudflare-kumo/tree/main/docs"
-Preview = "https://uno-takashi.github.io/django-allauth-cloudflare-kumo/"
+Preview = "https://django-allauth-cloudflare-kumo.u-not.app/"
 Changelog = "https://github.com/Uno-Takashi/django-allauth-cloudflare-kumo/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/django-allauth-cloudflare-kumo"
 Issues = "https://github.com/Uno-Takashi/django-allauth-cloudflare-kumo/issues"

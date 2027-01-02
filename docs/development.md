@@ -57,7 +57,7 @@ uv run python scripts/screenshot.py artifacts/phone --only login,email --scheme 
 uv run python scripts/build_preview.py build/preview     # all pages as static files
 ```
 
-CI publishes the preview of `main` on [GitHub Pages](https://uno-takashi.github.io/django-allauth-cloudflare-kumo/).
+CI publishes the preview of `main` on [GitHub Pages](https://django-allauth-cloudflare-kumo.u-not.app/).
 
 ## Architecture
 
